@@ -428,17 +428,14 @@ The IRI answers by content negotiation:
 | anything else (a browser) | an HTML page generated with pyLODE |
 
 An extension picks a format directly: `…/qqval.ttl`, `…/qqval/2.4.0.jsonld`.
-The list of modules and versions is at <https://nas-lund.github.io/matsci-perovskite-ontologies/>.
+The site is built by [growgraph/ontologies](https://github.com/growgraph/ontologies),
+which lists the modules and versions at <https://growgraph.github.io/ontologies/>.
 
 **Releasing.** Bump `owl:versionInfo` and `owl:versionIRI` together, then
-merge to `main`. The `publish` workflow runs the acceptance gate and
-[`scripts/build_site.py`](scripts/build_site.py), and adds the new version to
-the `gh-pages` branch. A published version is never changed: a module edited
-without a version bump fails the build. To preview locally:
-
-```bash
-uv run --no-project --with rdflib --with pylode==3.6.1 python scripts/build_site.py /tmp/site
-```
+merge to `main`. The `check` workflow runs the acceptance gate and asks the
+publishing repository to rebuild; the new version is then served beside the
+earlier ones. A published version is never changed: a module edited without a
+version bump fails the publish.
 
 ## Consuming these ontologies
 
