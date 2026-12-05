@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — modules served at their IRIs
+
+### Added
+
+- Every module and version is served at its IRI under
+  `https://growgraph.dev/ontologies/`, as Turtle, JSON-LD, RDF/XML or an HTML
+  page by content negotiation; `scripts/build_site.py` builds the site and the
+  `publish` workflow adds each new version to `gh-pages`.
+
 ## 2026-11-11 — ranges are structured values
 
 ### Changed
