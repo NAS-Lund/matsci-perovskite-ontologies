@@ -22,7 +22,7 @@ graph TD
 
     subgraph base["base layer"]
         obs["observation<br/>5.5.0"]
-        qqval["qqval<br/>2.3.1"]
+        qqval["qqval<br/>2.4.0"]
         qudtunits["matsci-qudt-units<br/>1.1.1"]
     end
 
@@ -72,7 +72,7 @@ qqval-qualification policy lives exclusively in `pergres`.
 | **File** | [`qqval.ttl`](ontologies/qqval.ttl) |
 | **Shapes** | [`qqval-shapes.ttl`](shapes/qqval-shapes.ttl) |
 | **Prefix** | `qqval:` → `https://growgraph.dev/ontologies/qqval#` |
-| **Version** | 2.3.1 |
+| **Version** | 2.4.0 |
 
 Reusable vocabulary for quantitative values whose numeric component carries
 an epistemic qualifier (`Exact` / `Approximate`). Numeric form (scalar,
@@ -414,6 +414,29 @@ Run them as a gate, not by hand:
 against a fixture and fails on any that returns no rows — see
 [Acceptance gate](#acceptance-gate).
 
+## Publication
+
+Every module is served at its IRI, `https://growgraph.dev/ontologies/<module>`,
+and every version at its version IRI, `https://growgraph.dev/ontologies/<module>/<version>`.
+The IRI answers by content negotiation:
+
+| `Accept` | Served |
+|---|---|
+| `text/turtle` | the module's Turtle, as in this repository |
+| `application/ld+json` | JSON-LD |
+| `application/rdf+xml` | RDF/XML |
+| anything else (a browser) | an HTML page generated with pyLODE |
+
+An extension picks a format directly: `…/qqval.ttl`, `…/qqval/2.4.0.jsonld`.
+The site is built by [growgraph/ontologies](https://github.com/growgraph/ontologies),
+which lists the modules and versions at <https://growgraph.github.io/ontologies/>.
+
+**Releasing.** Bump `owl:versionInfo` and `owl:versionIRI` together, then
+merge to `main`. The `check` workflow runs the acceptance gate and asks the
+publishing repository to rebuild; the new version is then served beside the
+earlier ones. A published version is never changed: a module edited without a
+version bump fails the publish.
+
 ## Consuming these ontologies
 
 These modules are authored against two different contracts. A reasoner or
@@ -470,8 +493,8 @@ Four rules worth stating explicitly:
 
 ## Contributing
 
-Bump `owl:versionInfo` (and `owl:versionIRI` when present) in the ontology
-header when you change a vocabulary. Update this README and
+Bump `owl:versionInfo` and `owl:versionIRI` in the ontology header when you
+change a vocabulary (see [Publication](#publication)). Update this README and
 [`CHANGELOG.md`](CHANGELOG.md) for notable releases. Ontology headers carry
 current-state descriptions only — history belongs in the changelog.
 

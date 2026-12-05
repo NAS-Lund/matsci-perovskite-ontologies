@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased — modules served at their IRIs
+
+### Added
+
+- Every module and version is served at its IRI under
+  `https://growgraph.dev/ontologies/`, as Turtle, JSON-LD, RDF/XML or an HTML
+  page by content negotiation.
+- The `check` workflow runs the acceptance gate on every push and pull request,
+  and requests a publish on `main`.
+
+## 2026-11-11 — ranges are structured values
+
+### Changed
+
+- **qqval 2.4.0** — `qqval:QuantityRange` is a `schema:StructuredValue`. A
+  tool that recognises structured values now treats a range as one: it
+  belongs to the statement that carries it.
+
 ## 2026-11-07 — layering and annotation consistency
 
 A module now refers, in its terms, its shapes and its prose, only to itself
