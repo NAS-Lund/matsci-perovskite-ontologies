@@ -15,9 +15,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: false  # no lock file to key it on; two packages per run
 
       - name: Acceptance gate
         run: uv run --no-project --python 3.12 --with rdflib --with pyshacl python scripts/check_competency.py
