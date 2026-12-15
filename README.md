@@ -501,3 +501,8 @@ current-state descriptions only — history belongs in the changelog.
 `matsci-qudt-units.ttl` is generated — edit
 [`scripts/build_qudt_subset.py`](scripts/build_qudt_subset.py) and regenerate,
 never the Turtle. Follow the annotation conventions above when adding terms.
+
+## License
+
+[CC-BY-4.0](LICENSE). `matsci-qudt-units.ttl` vendors terms from
+[QUDT](https://qudt.org), which is itself published under CC-BY-4.0.
