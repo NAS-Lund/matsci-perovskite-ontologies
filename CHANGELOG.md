@@ -11,6 +11,8 @@ All notable changes to this project will be documented in this file.
   page by content negotiation.
 - The `check` workflow runs the acceptance gate on every push and pull request,
   and requests a publish on `main`.
+- `LICENSE`: CC-BY-4.0, the licence every module already declares in
+  `dcterms:license`.
 
 ## 2026-11-11 — ranges are structured values
 
